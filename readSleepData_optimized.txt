@@ -1,0 +1,50 @@
+// ========== 数据读取和输出 ==========
+// 优化说明：使用 rq 字段进行 JDBC 分区查询，利用数据库索引提高查询性能
+
+def readSleepData(spark: SparkSession, minDate:String, maxDate:String): RDD[SleepRecord] = {
+  val props = new Properties()
+  props.setProperty("user", postgresUsername)
+  props.setProperty("password", postgresPassword)
+  props.setProperty("driver", "org.postgresql.Driver")
+
+  // 添加性能优化的 JDBC 参数
+  props.setProperty("fetchSize", "10000")   // 增加每次获取的行数
+  props.setProperty("socketTimeout", "60")   // 设置套接字超时
+  props.setProperty("connectTimeout", "30")  // 设置连接超时
+  props.setProperty("loginTimeout", "10")    // 设置登录超时
+
+  // 定义要查询的列，添加 rq 字段用于索引查询
+  val columns = Array("dev_id", "range", "move", "heart", "resp", "datetime", "phone", "rq")
+
+  try {
+    // 使用 JDBC 分区查询，利用 rq 索引进行并行读取
+    // Spark 会自动生成多个基于 rq 范围的分区查询
+    val df = measureTime("从数据库读取数据 (使用 rq 索引分区)")(
+      spark.read
+        .jdbc(
+          postgresUrl,
+          tableName,
+          Array(s"rq >= $minDate AND rq <= $maxDate"),  // 分区过滤条件
+          props
+        )
+        .selectExpr(columns: _*)
+        // 在数据库层面过滤，利用 rq 索引
+        .filter(s"rq >= $minDate AND rq <= $maxDate")
+        // 其他过滤条件
+        .filter("heart is not null AND resp is not null AND dev_id is not null AND dev_id != '' AND heart > 0")
+    )
+
+    // 使用 mapPartitions 替代 flatMap 以提高性能，批量处理数据
+    measureTime("解析和过滤记录")(df.rdd.mapPartitions { iterator =>
+      iterator.flatMap { row =>
+        val result = parseRecord(row)
+        if (result.isDefined && result.get.dev_id.nonEmpty) result else None
+      }
+    })
+  } catch {
+    case e: Exception =>
+      println(s"数据读取错误：${e.getMessage}")
+      e.printStackTrace()
+      spark.sparkContext.emptyRDD[SleepRecord]
+  }
+}
