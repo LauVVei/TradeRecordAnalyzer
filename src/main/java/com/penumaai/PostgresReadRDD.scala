@@ -11,9 +11,9 @@ import java.sql.{Connection, DriverManager, ResultSet}
 object PostgresReadRDD {
 
   // 数据库配置
-  val postgresUrl = "jdbc:postgresql://82.157.190.3:5432/saylove02"
-  val postgresUsername = "postgres"
-  val postgresPassword = "SaySouler@3.1415"
+  val postgresUrl = sys.env.getOrElse("POSTGRES_JDBC_URL", "jdbc:postgresql://localhost:5432/saylove02")
+  val postgresUsername = sys.env.getOrElse("POSTGRES_USER", "postgres")
+  val postgresPassword = sys.env.getOrElse("POSTGRES_PASSWORD", "")
   val tableName = "leigan_data"
 
   def main(args: Array[String]): Unit = {

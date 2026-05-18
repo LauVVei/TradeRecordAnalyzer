@@ -33,9 +33,9 @@ object CustomerStockReportOffline {
 
     spark.sparkContext.setLogLevel("WARN")
 
-    val jdbcUrl = "jdbc:postgresql://api.pneumaai.cn:5432/saylove02"
-    val dbUser = "postgres"
-    val dbPassword = "SaySouler@3.1415"
+    val jdbcUrl = sys.env.getOrElse("POSTGRES_JDBC_URL", "jdbc:postgresql://localhost:5432/saylove02")
+    val dbUser = sys.env.getOrElse("POSTGRES_USER", "postgres")
+    val dbPassword = sys.env.getOrElse("POSTGRES_PASSWORD", "")
     val outputPath = if (args.length > 0) args(0) else "output/customer_stock_report"
     val writeTarget = if (args.length > 1) args(1).toLowerCase else "csv"
     val profitDate = if (args.length > 2) LocalDate.parse(args(2)) else LocalDate.now()

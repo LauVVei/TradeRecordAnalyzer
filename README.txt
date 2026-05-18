@@ -83,14 +83,14 @@ mqtt中的数据如下：
 }
 
 配置信息如下：
-  val postgresUrl = "jdbc:postgresql://82.157.190.3:5432/saylove02"
-  val postgresUsername = "postgres"
-  val postgresPassword = "SaySouler@3.1415"
+  val postgresUrl = sys.env.getOrElse("POSTGRES_JDBC_URL", "jdbc:postgresql://localhost:5432/saylove02")
+  val postgresUsername = sys.env.getOrElse("POSTGRES_USER", "postgres")
+  val postgresPassword = sys.env.getOrElse("POSTGRES_PASSWORD", "")
   val tableName = "leigan_data"
 
-  val mqttBroker = "tcp://mqtt.pneumaai.cn:1883"
+  val mqttBroker = sys.env.getOrElse("MQTT_BROKER", "tcp://localhost:1883")
   val inputTopic = "leigan_sleep_monitoring_data"
-  val username = "pneuma_client"
-  val password = "pneuma123456"
+  val username = sys.env.getOrElse("MQTT_USERNAME", "")
+  val password = sys.env.getOrElse("MQTT_PASSWORD", "")
   
 

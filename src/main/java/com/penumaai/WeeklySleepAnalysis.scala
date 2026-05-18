@@ -23,17 +23,17 @@ import org.json4s.jackson.Serialization.write
 object WeeklySleepAnalysis {
 
   // 配置参数
-  val postgresUrl = "jdbc:postgresql://82.157.190.3:5432/saylove02"
-  val postgresUsername = "postgres"
-  val postgresPassword = "SaySouler@3.1415"
+  val postgresUrl = sys.env.getOrElse("POSTGRES_JDBC_URL", "jdbc:postgresql://localhost:5432/saylove02")
+  val postgresUsername = sys.env.getOrElse("POSTGRES_USER", "postgres")
+  val postgresPassword = sys.env.getOrElse("POSTGRES_PASSWORD", "")
   val dayTableName = "leigan_sleep_monitoring_data_day"
   val weekTableName = "leigan_sleep_monitoring_data_week"
 
   // MQTT 配置
-  val mqttBroker = "tcp://mqtt.pneumaai.cn:1883"
+  val mqttBroker = sys.env.getOrElse("MQTT_BROKER", "tcp://localhost:1883")
   val mqttOutputTopic = "leigan_sleep_monitoring_data"
-  val username = "pneuma_client"
-  val password = "pneuma123456"
+  val username = sys.env.getOrElse("MQTT_USERNAME", "")
+  val password = sys.env.getOrElse("MQTT_PASSWORD", "")
 
   val datetimeFormat = new SimpleDateFormat("yyyyMMddHHmmss")
   val dateFormat = new SimpleDateFormat("yyyyMMdd")

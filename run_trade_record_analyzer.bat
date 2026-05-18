@@ -10,9 +10,9 @@ set "JDBC_URL=%~1"
 set "DB_USER=%~2"
 set "DB_PASSWORD=%~3"
 
-if "%JDBC_URL%"=="" set "JDBC_URL=jdbc:postgresql://api.pneumaai.cn:5432/saylove02"
+if "%JDBC_URL%"=="" set "JDBC_URL=jdbc:postgresql://localhost:5432/saylove02"
 if "%DB_USER%"=="" set "DB_USER=postgres"
-if "%DB_PASSWORD%"=="" set "DB_PASSWORD=SaySouler@3.1415"
+if "%DB_PASSWORD%"=="" set "DB_PASSWORD="
 
 set "SPARK_MODULE_OPTS=--add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED"
 

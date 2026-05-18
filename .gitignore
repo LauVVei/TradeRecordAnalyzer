@@ -1,0 +1,15 @@
+target/
+.m2/
+.mvn/
+.idea/
+.vscode/
+Microsoft/
+output_*/
+*.class
+*.jar
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+.DS_Store

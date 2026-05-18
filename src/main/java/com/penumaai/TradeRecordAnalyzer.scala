@@ -35,9 +35,9 @@ object TradeRecordAnalyzer {
     spark.sparkContext.setLogLevel("WARN")
 
     // PostgreSQL 配置参数
-    val jdbcUrl = if (args.length > 0) args(0) else "jdbc:postgresql://api.pneumaai.cn:5432/saylove02"
-    val dbUser = if (args.length > 1) args(1) else "postgres"
-    val dbPassword = if (args.length > 2) args(2) else "SaySouler@3.1415"
+    val jdbcUrl = if (args.length > 0) args(0) else sys.env.getOrElse("POSTGRES_JDBC_URL", "jdbc:postgresql://localhost:5432/saylove02")
+    val dbUser = if (args.length > 1) args(1) else sys.env.getOrElse("POSTGRES_USER", "postgres")
+    val dbPassword = if (args.length > 2) args(2) else sys.env.getOrElse("POSTGRES_PASSWORD", "")
 
     println(s"数据库连接: $jdbcUrl")
     println(s"用户名: $dbUser")

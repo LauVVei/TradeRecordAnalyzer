@@ -61,6 +61,25 @@
 
     <build>
         <plugins>
+            <plugin>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>create-output-directory</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <mkdir dir="${project.build.outputDirectory}"/>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
             <!-- Scala 编译插件 -->
             <plugin>
                 <groupId>net.alchim31.maven</groupId>
@@ -80,6 +99,7 @@
                 <configuration>
                     <scalaVersion>${scala.version}</scalaVersion>
                     <encoding>UTF-8</encoding>
+                    <fork>false</fork>
                     <recompileMode>all</recompileMode>
                     <args>
                         <arg>-target:jvm-1.8</arg>
